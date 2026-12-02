@@ -57,6 +57,10 @@ export function setupGallery() {
   }
 
   function renderSlideshow() {
+    if (!galleryEvents.length) {
+      slideshow.hidden = true
+      return
+    }
     const slides = galleryEvents.flatMap((event, eventIndex) => event.photos.slice(0, 3).map((src, photoIndex) => {
       const slide = el('a', 'gallery-slideshow__slide')
       slide.href = `#gallery/${event.id}`
@@ -90,6 +94,10 @@ export function setupGallery() {
   }
 
   function renderTopSlideshow() {
+    if (!galleryEvents.length) {
+      topSlideshow.hidden = true
+      return
+    }
     const slides = galleryEvents.flatMap((event) => event.photos.map((src, index) => ({
       src,
       title: event.title,
@@ -167,6 +175,7 @@ export function setupGallery() {
   })
 
   window.addEventListener('hashchange', showRoute)
+  if (!galleryEvents.length) return
   galleryEvents.flatMap((event) => event.photos).forEach((src) => {
     const image = new Image()
     image.src = src

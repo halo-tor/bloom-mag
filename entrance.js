@@ -34,6 +34,7 @@ function closeEntrance() {
 
 export function setupEntrance() {
   splitTitleIntoLetters()
+  if (!photo.getAttribute('src')) photo.remove()
   photo.loading = 'eager'
   photo.decoding = 'sync'
   photo.src = entrancePhoto

@@ -7,6 +7,7 @@ export function setupCrew() {
   const teamSummary = document.querySelector('#team-summary')
   const teamCount = document.querySelector('#team-count')
   const memberGrid = document.querySelector('#crew-grid')
+  if (!teams.length) return
   let activeTeamId = teams[0].id
 
   function createFlipCard(team, member, index) {

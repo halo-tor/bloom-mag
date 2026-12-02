@@ -3,9 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/images/logo.png" />
-    <link rel="preload" as="image" href="/images/founder%27s%20day/Copy_of_1789127693365.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bloombreed Schools Magazine</title>
+    <title>School E-Magazine</title>
   </head>
   <body class="is-locked">
     <div class="entrance" id="entrance">
@@ -13,53 +12,45 @@
       <div class="entrance__veil"></div>
       <div class="entrance__content">
         <div class="entrance__logo-wrap">
-          <img class="entrance__logo" src="https://bloombreedschools.org/wp-content/uploads/2022/03/logored-6.png" alt="Bloombreed Schools logo" />
+          <img class="entrance__logo" src="/images/logo.png" alt="School logo" onerror="this.remove()" />
         </div>
-        <h1 class="entrance__title" id="entrance-title">Bloombreed Schools</h1>
-        <p class="entrance__tagline">The School Magazine</p>
+        <h1 class="entrance__title" id="entrance-title">School Magazine</h1>
+        <p class="entrance__tagline">The Student E-Magazine</p>
         <button id="enter-button" class="btn btn--light" type="button">Enter the magazine</button>
       </div>
     </div>
 
     <header class="site-header">
       <a class="brand" href="#top">
-        <img class="brand__logo" src="https://bloombreedschools.org/wp-content/uploads/2022/03/logored-6.png" alt="" />
-        <span class="brand__name">Bloombreed Schools <small>Magazine</small></span>
+        <img class="brand__logo" src="/images/logo.png" alt="" onerror="this.remove()" />
+        <span class="brand__name">School Magazine</span>
       </a>
       <nav>
-        <a href="#stories">Stories</a>
-        <a href="#crew">Crew</a>
+        <a href="#top">Home</a>
+        <a href="#featured">Featured</a>
+        <a href="#executives">Executives</a>
         <a href="#gallery">Gallery</a>
-        <a href="#about">About</a>
+        <a href="#events">Events</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#articles">Articles</a>
       </nav>
     </header>
 
     <main id="top">
       <section class="top-slideshow" id="top-slideshow" aria-label="Featured school photos"></section>
 
-      <section class="hero" id="home-hero">
-        <div id="hero-media"></div>
-        <div class="hero__text">
-          <p class="eyebrow" id="hero-issue"></p>
-          <h1 id="hero-title"></h1>
-          <p id="hero-excerpt"></p>
-          <button id="hero-button" class="btn" type="button">Read the story</button>
-        </div>
-      </section>
-
-      <section class="section page-section" id="stories">
+      <section class="section page-section" id="featured">
         <div class="section__head">
-          <h2>Latest Stories</h2>
-          <div class="filters" id="filters" role="group" aria-label="Filter stories by category"></div>
+          <h2>Featured</h2>
         </div>
         <div class="grid" id="grid"></div>
       </section>
 
-      <section class="section page-section" id="crew">
+      <section class="section page-section" id="executives">
         <div class="section__head">
           <div>
-            <h2>Meet the Crew</h2>
-            <p class="section__intro">The teams behind every issue.</p>
+            <h2>The Executives</h2>
+            <p class="section__intro">Meet the leaders behind the success.</p>
           </div>
         </div>
         <div class="team-tabs" id="team-tabs" role="tablist" aria-label="Teams"></div>
@@ -94,21 +85,33 @@
         <div class="photo-grid" id="event-photos"></div>
       </section>
 
-      <section class="about page-section" id="about">
-        <div class="about__inner">
-          <p class="eyebrow eyebrow--light">About the magazine</p>
-          <h2>Written by our students, for our school community</h2>
-          <p>
-            The Bloombreed Schools Magazine is where students share news, stories, sport,
-            art, and opinions. Every issue is planned, written, and designed by students
-            with help from our teachers.
-          </p>
+      <section class="section page-section" id="events">
+        <div class="section__head">
+          <h2>Events</h2>
         </div>
+        <h3 class="subsection-title">Latest Events</h3>
+        <div class="grid" id="latest-events-grid"></div>
+        <h3 class="subsection-title">Upcoming Events</h3>
+        <ul class="upcoming-list" id="upcoming-list"></ul>
+      </section>
+
+      <section class="section page-section" id="achievements">
+        <div class="section__head">
+          <h2>Students Achievements</h2>
+        </div>
+        <div class="grid" id="achievements-grid"></div>
+      </section>
+
+      <section class="section page-section" id="articles">
+        <div class="section__head">
+          <h2>Articles</h2>
+        </div>
+        <div class="grid" id="articles-grid"></div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>&copy; 2026 Bloombreed Schools. All rights reserved.</p>
+      <p>&copy; 2026 School Magazine. All rights reserved.</p>
     </footer>
 
     <dialog class="article-dialog" id="article-dialog">

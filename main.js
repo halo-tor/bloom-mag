@@ -1,16 +1,14 @@
 import './style.css'
-import { articles, issueLabel } from './content.js'
+import { articles, achievements, events, issueLabel } from './content.js'
 import { el, createMedia, formatDate } from './ui.js'
 import { setupEntrance } from './entrance.js'
 import { setupGallery } from './gallery.js'
 import { setupCrew } from './crew.js'
 
 const dialog = document.querySelector('#article-dialog')
-const categories = ['All', ...new Set(articles.map((article) => article.category))]
-let activeCategory = 'All'
 
-function openArticle(id) {
-  const article = articles.find((item) => item.id === id)
+function openArticle(id, list) {
+  const article = list.find((item) => item.id === id)
   if (!article) return
 
   document.querySelector('#article-content').replaceChildren(
@@ -24,57 +22,69 @@ function openArticle(id) {
   dialog.showModal()
 }
 
-function renderHero() {
-  const featured = articles.find((article) => article.featured) ?? articles[0]
-  document.querySelector('#hero-media').replaceChildren(
-    createMedia(featured.image, featured.title, 'media--hero'),
-  )
-  document.querySelector('#hero-issue').textContent = issueLabel
-  document.querySelector('#hero-title').textContent = featured.title
-  document.querySelector('#hero-excerpt').textContent = featured.excerpt
-  document.querySelector('#hero-button').addEventListener('click', () => openArticle(featured.id))
+function readMinutes(article) {
+  const words = article.body.join(' ').split(/\s+/).filter(Boolean).length
+  return Math.max(1, Math.round(words / 200))
 }
 
-function renderFilters() {
-  const buttons = categories.map((category) => {
-    const button = el('button', 'filter', category)
-    button.type = 'button'
-    button.setAttribute('aria-pressed', String(category === activeCategory))
-    button.addEventListener('click', () => {
-      activeCategory = category
-      renderFilters()
-      renderGrid()
-    })
-    return button
-  })
-  document.querySelector('#filters').replaceChildren(...buttons)
-}
-
-function createArticleCard(article, index) {
+function createStoryCard(article, index, sourceList) {
   const card = el('article', 'card')
   card.style.animationDelay = `${index * 80}ms`
 
-  const body = el('div', 'card__body')
   const readButton = el('button', 'link-button', 'Read article')
   readButton.type = 'button'
-  readButton.addEventListener('click', () => openArticle(article.id))
+  readButton.addEventListener('click', () => openArticle(article.id, sourceList))
 
+  const body = el('div', 'card__body')
   body.append(
-    el('p', 'card__meta', `${article.category} · ${formatDate(article.date)}`),
+    el('p', 'card__meta', `${article.category} · ${article.author}`),
     el('h3', 'card__title', article.title),
     el('p', 'card__excerpt', article.excerpt),
+    el('p', 'card__meta', `${readMinutes(article)} min read`),
     readButton,
   )
   card.append(createMedia(article.image, article.title, 'media--card'), body)
   return card
 }
 
-function renderGrid() {
-  const visible = activeCategory === 'All'
-    ? articles
-    : articles.filter((article) => article.category === activeCategory)
+function renderFeatured() {
+  const featured = articles.filter((article) => article.featured)
+  const list = featured.length ? featured : articles
   document.querySelector('#grid').replaceChildren(
-    ...visible.map((article, index) => createArticleCard(article, index)),
+    ...list.map((article, index) => createStoryCard(article, index, articles)),
+  )
+}
+
+function renderAchievements() {
+  document.querySelector('#achievements-grid').replaceChildren(
+    ...achievements.map((article, index) => createStoryCard(article, index, achievements)),
+  )
+}
+
+function renderArticles() {
+  document.querySelector('#articles-grid').replaceChildren(
+    ...articles
+      .filter((article) => !article.featured)
+      .map((article, index) => createStoryCard(article, index, articles)),
+  )
+}
+
+function renderLatestEvents() {
+  document.querySelector('#latest-events-grid').replaceChildren(
+    ...events.latest.map((article, index) => createStoryCard(article, index, events.latest)),
+  )
+}
+
+function renderUpcomingEvents() {
+  document.querySelector('#upcoming-list').replaceChildren(
+    ...events.upcoming.map((item) => {
+      const entry = el('li', 'upcoming-list__item')
+      entry.append(
+        el('strong', 'upcoming-list__title', item.title),
+        el('p', 'upcoming-list__description', item.description),
+      )
+      return entry
+    }),
   )
 }
 
@@ -90,15 +100,16 @@ function updatePage() {
   pageSections.forEach((section) => {
     section.hidden = section.id !== route && !(isGalleryRoute && section.id === 'gallery')
   })
-  document.querySelector('#home-hero').hidden = route !== 'top'
   document.querySelector('#top-slideshow').hidden = route !== 'top'
 }
 
 window.addEventListener('hashchange', updatePage)
 updatePage()
 setupEntrance()
-renderHero()
-renderFilters()
-renderGrid()
+renderFeatured()
+renderLatestEvents()
+renderUpcomingEvents()
+renderAchievements()
+renderArticles()
 setupCrew()
 setupGallery()
